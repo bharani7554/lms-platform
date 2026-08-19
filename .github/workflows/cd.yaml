@@ -1,0 +1,105 @@
+name: CD - Docker Build and Push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  build-and-push:
+
+    name: Build and Push Docker Images
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+
+      # --------------------------------
+      # API Gateway
+      # --------------------------------
+
+      - name: Build API Gateway Image
+        run: |
+          docker build \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/api-gateway:latest \
+            ./api-gateway
+
+      - name: Push API Gateway Image
+        run: |
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/api-gateway:latest
+
+
+      # --------------------------------
+      # Course Service
+      # --------------------------------
+
+      - name: Build Course Service Image
+        run: |
+          docker build \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/course-service:latest \
+            ./course-service
+
+      - name: Push Course Service Image
+        run: |
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/course-service:latest
+
+
+      # --------------------------------
+      # Enrollment Service
+      # --------------------------------
+
+      - name: Build Enrollment Service Image
+        run: |
+          docker build \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/enrollment-service:latest \
+            ./enrollment-service
+
+      - name: Push Enrollment Service Image
+        run: |
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/enrollment-service:latest
+
+
+      # --------------------------------
+      # Reporting Service
+      # --------------------------------
+
+      - name: Build Reporting Service Image
+        run: |
+          docker build \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/reporting-service:latest \
+            ./reporting-service
+
+      - name: Push Reporting Service Image
+        run: |
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/reporting-service:latest
+
+
+      # --------------------------------
+      # User Service
+      # --------------------------------
+
+      - name: Build User Service Image
+        run: |
+          docker build \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/user-service:latest \
+            ./user-service
+
+      - name: Push User Service Image
+        run: |
+          docker push \
+            ${{ secrets.DOCKERHUB_USERNAME }}/user-service:latest

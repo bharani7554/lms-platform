@@ -1,12 +1,14 @@
-name: LMS Platform Build
+name: CI - Build
 
 on:
   push:
     branches:
+      - main
       - developer1
 
   pull_request:
     branches:
+      - main
       - developer1
 
 jobs:
@@ -23,15 +25,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Build
-        run: ./mvnw -B clean package -DskipTests
+      - name: Build API Gateway
+        run: mvn -B clean package -DskipTests
 
 
   course-service:
@@ -46,14 +48,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Build
+      - name: Build Course Service
         run: mvn -B clean package -DskipTests
 
 
@@ -69,14 +71,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Build
+      - name: Build Enrollment Service
         run: mvn -B clean package -DskipTests
 
 
@@ -92,15 +94,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Build
-        run: ./mvnw -B clean package -DskipTests
+      - name: Build Reporting Service
+        run: mvn -B clean package -DskipTests
 
 
   user-service:
@@ -115,12 +117,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Build
-        run: ./mvnw -B clean package -DskipTests
+      - name: Build User Service
+        run: mvn -B clean package -DskipTests
